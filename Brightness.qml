@@ -66,7 +66,17 @@ Singleton {
             + 'sysfs) printf %s "$4" > "$5/$3/brightness" && { [ -n "$6" ] && printf %s "$4" > "$5/$3/actual_brightness"; :; } ;; esac',
             "glueqs", writer, String(p), device, String(rawv), base, fake ? "1" : ""];
         setter.running = true;
+        // some panels stay lit at 0 (NVIDIA backlight on MUX laptops)
+        if (!fake && (p === 0 || root.percent === 0)) {
+            power.command = ["sh", "-c",
+                'for c in /sys/class/drm/card*-eDP-* /sys/class/drm/card*-LVDS-* /sys/class/drm/card*-DSI-*; do '
+                + '[ "$(cat "$c/status" 2>/dev/null)" = connected ] || continue; c=${c##*/}; '
+                + 'exec gluewc-msg -o "${c#card*-}" power "$1"; done',
+                "glueqs", p === 0 ? "off" : "on"];
+            power.running = true;
+        }
     }
+    Process { id: power }
     Process {
         id: setter
         onExited: curFile.reload()
