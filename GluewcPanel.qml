@@ -22,7 +22,7 @@ PanelWindow {
     readonly property var pages: [
         { label: "APPEARANCE", sub: "corners, blur, borders", file: "GwAppearance.qml" },
         { label: "ANIMATIONS", sub: "open, close, motion", file: "GwAnimations.qml" },
-        { label: "LAYOUT", sub: "bsp, scroll, drift", file: "GwLayout.qml" },
+        { label: "LAYOUT", sub: "bsp, scroll, drift, XR", file: "GwLayout.qml" },
         { label: "INPUT", sub: "pointer, keyboard", file: "GwInput.qml" },
         { label: "AUTOSTART", sub: "runs at login", file: "GwAutostart.qml" },
         { label: "KEYBINDS", sub: "every shortcut", file: "GwBinds.qml" },
