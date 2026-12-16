@@ -17,6 +17,8 @@ with tempfile.TemporaryDirectory(prefix="glueqs-runtime-") as directory:
     for path in (config / "glueqs", config / "gluewc", config / "alacritty", state, runtime):
         path.mkdir(parents=True, exist_ok=True)
     runtime.chmod(0o700)
+    (state / "gluewc").mkdir()
+    (state / "gluewc/xr").write_text("0\n")
     shell = root / "shell"
     shell.mkdir()
     for pattern in ("*.qml", "*.js", "theme_tools.py"):

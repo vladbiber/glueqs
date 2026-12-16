@@ -27,8 +27,10 @@ Column {
         GwRow { label: "Pan speed"; key: "drift_pan_speed"
             GwNumber { key: "drift_pan_speed"; min: 0.1; max: 5; step: 0.1; decimals: 1; unit: "x" } }
     }
-    GwTitle { text: "XR GLASSES"; sub: "On VITURE glasses the workspaces hang side by side around you and the one you look at is focused. Head tracking needs XRLinuxDriver in external mode (xr_driver_cli -em). Mod+X recenters, Mod+Shift+X turns it on or off." }
+    GwTitle { text: "XR GLASSES"; sub: "On VITURE glasses the workspaces hang side by side around you and the one you look at is focused. Head tracking needs XRLinuxDriver in virtual display mode (xr_driver_cli -vd); with xr_driver set, gluewc runs it only while the band is on. Mod+X recenters." }
     GwCard {
+        GwRow { label: "Band"; hint: "Same as Mod+Shift+X and remembered after logout. Off also stops the head tracker, so it takes no memory"
+            GwToggle { bound: true; value: Gluewc.xrOn; onToggled: Gluewc.toggleXr() } }
         GwRow { label: "Glasses output"; hint: "AUTO finds a VITURE, OFF never, or type a name like DP-2 from the Monitors page"; key: "xr_output"
             GwChoice { key: "xr_output"; options: [{ v: "auto", label: "AUTO" }, { v: "off", label: "OFF" }] } }
         GwRow { label: "Output name"; hint: "Only when AUTO does not find your glasses"

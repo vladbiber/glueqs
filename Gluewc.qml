@@ -438,6 +438,24 @@ Singleton {
         onLoadFailed: root.retryOutputs()
     }
 
+    // ---- XR band: gluewc writes 1/0 on Mod+Shift+X; no file means on ----
+    property bool xrOn: true
+    FileView {
+        id: xrFile
+        path: root.stateDir + "/xr"
+        watchChanges: true
+        preload: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: root.xrOn = text().trim() !== "0"
+    }
+    // the file may not exist before the first toggle, so nothing watches it yet
+    Timer { id: xrReread; interval: 300; onTriggered: xrFile.reload() }
+    function toggleXr() {
+        Quickshell.execDetached(["gluewc-hyprctl", "dispatch", "wm:xr"]);
+        xrReread.restart();
+    }
+
     // ---- identify: every screen shows its name for a moment ----
     property bool identifying: false
     function identify() { identifying = true; identifyTimer.restart(); }
