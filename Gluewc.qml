@@ -456,6 +456,23 @@ Singleton {
         xrReread.restart();
     }
 
+    // ---- 3D: gluewc writes 1/0 on Mod+Shift+D; no file means stretch ----
+    property bool sbsOn: true
+    FileView {
+        id: sbsFile
+        path: root.stateDir + "/sbs"
+        watchChanges: true
+        preload: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: root.sbsOn = text().trim() !== "0"
+    }
+    Timer { id: sbsReread; interval: 300; onTriggered: sbsFile.reload() }
+    function toggleSbs() {
+        Quickshell.execDetached(["gluewc-hyprctl", "dispatch", "wm:sbs"]);
+        sbsReread.restart();
+    }
+
     // ---- identify: every screen shows its name for a moment ----
     property bool identifying: false
     function identify() { identifying = true; identifyTimer.restart(); }

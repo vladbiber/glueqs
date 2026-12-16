@@ -42,6 +42,7 @@ ShellRoot {
                 Gluewc.parseOutputs("name=TEST-1\tenabled=0\tmirror=none\tfocused=0\n");
                 check(Gluewc.isPassive("TEST-1"), "disabled screen detected");
                 check(!Gluewc.xrOn, "XR band off from the state file");
+                check(!Gluewc.sbsOn, "3D stretch off from the state file");
                 Gluewc.parse("border_focus = 11223380\nborder_normal = 22334460\nnormal_mode_color = 445566aa\n");
                 check(ThemeSync.borderColor("border_focus", "#abcdef") === "abcdef80", "border alpha preserved");
                 Settings.s.themeScheme = "wallpaper";

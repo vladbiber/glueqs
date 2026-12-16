@@ -31,6 +31,8 @@ Column {
     GwCard {
         GwRow { label: "Band"; hint: "Same as Mod+Shift+X and remembered after logout. Off also stops the head tracker, so it takes no memory"
             GwToggle { bound: true; value: Gluewc.xrOn; onToggled: Gluewc.toggleXr() } }
+        GwRow { label: "3D stretch"; hint: "Same as Mod+Shift+D. When the glasses are in 3D (hold their mode button), a fullscreen half SBS film is stretched across both eyes. Turn it off for full SBS films"
+            GwToggle { bound: true; value: Gluewc.sbsOn; onToggled: Gluewc.toggleSbs() } }
         GwRow { label: "Glasses output"; hint: "AUTO finds a VITURE, OFF never, or type a name like DP-2 from the Monitors page"; key: "xr_output"
             GwChoice { key: "xr_output"; options: [{ v: "auto", label: "AUTO" }, { v: "off", label: "OFF" }] } }
         GwRow { label: "Output name"; hint: "Only when AUTO does not find your glasses"
